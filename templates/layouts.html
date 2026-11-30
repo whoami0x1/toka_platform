@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="static/index.css">
+    {% if title %}
+        <title>Toka Fitness | {{ title }}</title>
+    {% else %}
+        <title>Toka Fitness</title>
+    {% endif %}
+</head>
+<body>
+    <script src="static/index.js"></script>
+    <nav>
+        <div class="navigation-bar">
+            <div class="nav-content">
+                <img class="toka_logo_nav" src="static/img/toka_logo.png">
+                <div class="toka-text-nav">
+                    <h1>ToKa</h1>
+                    <h2>FITNESS</h2>
+                </div>
+                <ul>
+                    <li>Home</li>
+                    <li>Articles</li>
+                    <li>Upgrade</li>
+                </ul>
+
+                <div class="image-container">
+                    <img class="navbar-image-disability" src="static/img/disability-icon.png">
+                    <img class="navbar-image-search" src="static/img/search-icon.png">
+                    <img class="navbar-image-account" src="static/img/account-icon.png">
+                </div>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Google Sans", sans-serif;
+    background: #FFFFFF;
+}
+
+ul {
+    list-style-type: none;
+    display: flex;
+    gap: 40px;
+}
+
+.navigation-bar {
+    background-color: #D2E4FF;
+    height: 80px;
+}
+
+.nav-content {
+    display: flex;
+    margin: 0 40px;
+    align-items: center;
+    gap: 30px;
+}
+
+.toka_logo_nav {
+    height: 60px;
+    transform: translateY(4px);
+    margin-bottom: 8px;
+}
+
+.nav-content h1 {
+    color: #092E66;
+}
+
+.nav-content h2 {
+    font-family: monospace;
+    letter-spacing: 8px;
+    color: #092E66;
+}
+
+.nav-content li {
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.image-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* navbar icons  */
+
+.navbar-image-disability {
+    height: 25px;
+}
+
+.navbar-image-search {
+    height: 40px;
+}
+
+.navbar-image-account {
+    height: 35px;
+}
