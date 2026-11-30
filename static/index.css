@@ -52,19 +52,50 @@ ul {
 
 .image-container {
     display: flex;
-    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
 }
 
 /* navbar icons  */
+
+.nav-content img {
+    cursor: pointer;
+}
 
 .navbar-image-disability {
     height: 25px;
 }
 
 .navbar-image-search {
-    height: 40px;
+    height: 50px;
 }
 
 .navbar-image-account {
     height: 35px;
+}
+
+/* Home page CSS */
+.home-page-container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 60px;
+}
+
+.home-page-title {
+    display: flex;
+    color: #092E66;
+    gap: 10px;
+    align-items: center;
+}
+
+.home-page-title img {
+    height: 35px;
+}
+
+.home-page-container h2 {
+    font-family: monospace;
+    letter-spacing: 10px;
+    color: #092E66;
 }
