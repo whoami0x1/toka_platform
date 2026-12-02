@@ -1,12 +1,18 @@
 from extensions import db
+from flask_login import UserMixin
+from extensions import login_manager
 
 
-class User(db.Model):
+class User(db.Model, UserMixin):
     user_id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(50), unique=True, nullable=False)
     email = db.Column(db.String(255), unique=True, nullable=False)
     password_hash = db.Column(db.String(255), nullable=False)
     stripe_customer_id = db.Column(db.String(255), unique=True)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return db.session.get(User, int(user_id))
 
     def __repr__(self):
         return f"User(id={self.user_id}, username='{self.username}', email='{self.email}')"
