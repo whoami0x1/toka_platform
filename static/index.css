@@ -97,5 +97,6 @@ ul {
 .home-page-container h2 {
     font-family: monospace;
     letter-spacing: 10px;
+    margin-right: -10px;
     color: #092E66;
 }

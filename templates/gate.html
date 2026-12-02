@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %} ToKa Fitness {% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='gate.css') }}">
+</head>
+<body class="auth-page">
+
+  <div class="auth-brand-container">
+     <div class="auth-brand-title">
+         <img src="static/img/toka_logo.png" alt="ToKa Fitness" class="auth-toka-icon">
+         <h1>ToKa</h1>
+     </div>
+     <div class="auth-brand-fitness-container">
+         <h2>FITNESS</h2>
+     </div>
+  </div>
+
+  <section class="auth-form">
+    <div class="auth-card">
+      <h1 class="{% block heading_class %}{% endblock %}">{% block heading %}{% endblock %}</h1>
+      <p class="tagline">Train with purpose. Live with strength</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% for m in messages %}<p class="flash">{{ m }}</p>{% endfor %}
+      {% endwith %}
+
+      {% block form %}{% endblock %}
+    </div>
+  </section>
+
+</body>
+</html>

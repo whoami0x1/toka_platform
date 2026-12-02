@@ -1,0 +1,28 @@
+{% extends 'gate.html' %}
+{% block heading %}Sign Up{% endblock %}
+{% block heading_class %}signup-title{% endblock %}
+
+{% block form %}
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+
+    {{ form.username(placeholder="Username") }}
+
+    {% for e in form.username.errors %}<span class="error">{{ e }}</span>{% endfor %}
+
+    {{ form.email(placeholder="Email Address") }}
+    {% for e in form.email.errors %}<span class="error">{{ e }}</span>{% endfor %}
+
+    {{ form.password(placeholder="Password") }}
+    {% for e in form.password.errors %}<span class="error">{{ e }}</span>{% endfor %}
+
+    {{ form.confirm_password(placeholder="Confirm Password") }}
+    {% for e in form.confirm_password.errors %}<span class="error">{{ e }}</span>{% endfor %}
+
+    {{ form.submit(value="Create account") }}
+</form>
+
+<p class="switch">
+    Already have an account? <a class="login-text" href="{{ url_for('login') }}">Login here</a>
+</p>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'gate.html' %}
+{% block title %}Login | ToKa Fitness{% endblock %}
+{% block heading %}Login{% endblock %}
+
+{% block form %}
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+
+  {{ form.login(placeholder="Email Address or Username") }}
+  {% for e in form.login.errors %}<span class="error">{{ e }}</span>{% endfor %}
+
+  {{ form.password(placeholder="Password") }}
+  {% for e in form.password.errors %}<span class="error">{{ e }}</span>{% endfor %}
+
+  {{ form.submit(value="Login") }}
+</form>
+
+<p class="switch">
+  Forgot password? <a class="reset-text" href="{{ url_for('reset') }}">Reset it here</a><br>
+</p>
+{% endblock %}
