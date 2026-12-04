@@ -1,16 +1,5 @@
 {% extends 'layouts.html' %}
 {% block content %}
-<div class="home-page-container">
-    <div class="home-page-title">
-        <img src="static/img/toka_logo.png">
-        <h1>ToKa</h1>
-    </div>
-    <div class="fitness-container">
-        <h2>FITNESS</h2>
-    </div>
-
-</div>
-
 <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
 
 <main class="dashboard" data-dashboard='{{ dashboard | tojson }}'>
@@ -85,15 +74,21 @@
   </div>
 </div>
 
-<div class="workouts-preview-container">
+<section class="workouts-preview-container">
+
   <div class="workouts-text-wrapper">
     <div class="workouts-text-content">
       <h1>Customize your workouts</h1>
       <p>Your goals. Your pace. Build a routine that fits your life, keeps you motivated, and makes every session count. Start becoming your strongest self today.</p>
     </div>
-    <button class="explore-button">Explore</button>
+    <div class="explore-button-container">
+      <button class="explore-button">Explore</button>
+    </div>
   </div>
-</div>
+
+  <img class="workouts-preview-img" src="static/img/workouts_page_preview.png" alt="Workouts page preview">
+
+</section>
 
 <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
 {% endblock %}

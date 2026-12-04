@@ -1,0 +1,26 @@
+{% extends 'layouts.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+
+<div class="account-info-container">
+    <div class="account-info-content">
+        <h1>Welcome back, {{ current_user.username }}</h1>
+        <div class="account-info-section">
+            <label>Username</label>
+            <input class="username-display" placeholder="{{ current_user.username }}">
+            <img class="edit-icon" src="static/img/edit-icon.png">
+        </div>
+
+        <div class="account-info-section">
+            <label>Email</label>
+            <input class="email-display" placeholder="{{ current_user.email }}">
+        </div>
+
+        <div class="account-info-section">
+            <label>Password</label>
+            <input class="password-display" placeholder="••••••••">
+            <img class="edit-icon" src="static/img/edit-icon.png">
+        </div>
+    </div>
+</div>
+{% endblock %}
