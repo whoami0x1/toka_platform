@@ -33,3 +33,27 @@
     width: 24px;
     cursor: pointer;
 }
+
+/* account edit button css */
+.account-info-section input[readonly] {
+    background: #f4f4f4;
+    color: #666;
+    cursor: default;
+    outline: none;
+}
+
+.account-info-section.editing input {
+    background: #fff;
+    color: #000;
+    border-color: #092E66;
+    box-shadow: 0 0 0 1px #092E66, 0 0 0 4px rgba(9, 46, 102, 0.15);
+    outline: none;
+}
+
+.edit-icon {
+    opacity: 0.5;
+}
+
+.account-info-section.editing .edit-icon {
+    opacity: 1;
+}

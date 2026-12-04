@@ -1,0 +1,30 @@
+{% extends 'layouts.html' %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='article.css') }}">
+
+<article class="article-view">
+
+  <img class="article-image" src="{{ url_for('static', filename='img/article_page_' ~ image_number ~ '.png') }}" alt="article-image">
+
+  <div class="article-body">
+    <h1>{{ article.title }}</h1>
+    <p class="article-meta">Published by ToKa Fitness: {{ article.date_published.strftime('%d/%m/%y') }}</p>
+
+    {% for paragraph in paragraphs %}
+      <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+
+  {% if total > 1 %}
+  <nav class="article-nav" aria-label="Article navigation">
+    <span class="article-count">{{ position }} / {{ total }}</span>
+    <a class="article-arrow" href="{{ url_for('view_article', article_id=prev_id) }}"
+       aria-label="Previous article">&larr;</a>
+    <a class="article-arrow" href="{{ url_for('view_article', article_id=next_id) }}"
+       aria-label="Next article">&rarr;</a>
+  </nav>
+  {% endif %}
+
+</article>
+{% endblock %}

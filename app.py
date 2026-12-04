@@ -1,12 +1,13 @@
 import os
-from flask import Flask, render_template, jsonify, request, session, redirect, url_for, flash
+from flask import Flask, render_template, jsonify, request, session, redirect, url_for, flash, abort
 from datetime import date
 from forms import RegistrationForm, LoginForm
 from extensions import db, bcrypt
-from models import User, Workouts, Meal, Eating_plans
+from models import User, Workouts, Meal, Eating_plans, Article
 from extensions import login_manager
 from flask_login import login_required, current_user, login_user, logout_user
 from sqlalchemy import func
+import re
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
@@ -123,6 +124,54 @@ def reset():
 def account():
     return render_template('account.html', title='Account')
 
+@app.route('/articles')
+@login_required
+def articles():
+    all_articles = Article.query.order_by(
+        Article.date_published.desc(), Article.article_id.desc()
+    ).all()
+    return render_template('articles.html', title='Articles', articles=all_articles)
+
+ARTICLE_IMAGES = 3
+
+@app.route("/articles/<int:article_id>")
+@login_required
+def view_article(article_id):
+    article = db.session.get(Article, article_id)
+    if article is None:
+        abort(404)
+
+    ids = [
+        row.article_id
+        for row in db.session.query(Article.article_id).order_by(
+            Article.date_published.desc(), Article.article_id.desc()
+        )
+    ]
+    position = ids.index(article_id)
+    prev_id = ids[(position - 1) % len(ids)]
+    next_id = ids[(position + 1) % len(ids)]
+
+    paragraphs = [
+        p.strip() for p in re.split(r"\n\s*\n", article.content) if p.strip()
+    ]
+    image_number = (article_id - 1) % ARTICLE_IMAGES + 1
+
+    return render_template(
+        "article.html",
+        title=article.title,
+        article=article,
+        paragraphs=paragraphs,
+        image_number=image_number,
+        prev_id=prev_id,
+        next_id=next_id,
+        position=position + 1,
+        total=len(ids),
+    )
+
+@app.route('/upgrade', methods=['GET', 'POST'])
+@login_required
+def upgrade():
+    return render_template('upgrade.html', title='Upgrade')
+
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
-

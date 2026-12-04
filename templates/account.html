@@ -7,20 +7,27 @@
         <h1>Welcome back, {{ current_user.username }}</h1>
         <div class="account-info-section">
             <label>Username</label>
-            <input class="username-display" placeholder="{{ current_user.username }}">
+            <input class="account-info-display" placeholder="{{ current_user.username }}" readonly>
             <img class="edit-icon" src="static/img/edit-icon.png">
         </div>
 
         <div class="account-info-section">
             <label>Email</label>
-            <input class="email-display" placeholder="{{ current_user.email }}">
+            <input class="account-info-display" placeholder="{{ current_user.email }}" disabled>
         </div>
 
         <div class="account-info-section">
             <label>Password</label>
-            <input class="password-display" placeholder="••••••••">
+            <input class="account-info-display" placeholder="••••••••" readonly>
             <img class="edit-icon" src="static/img/edit-icon.png">
         </div>
     </div>
 </div>
+
+<div class="account-activity-container">
+    <div>
+        
+    </div>
+</div>
+<script src="{{ url_for('static', filename='edits.js') }}" defer></script>
 {% endblock %}
