@@ -1,7 +1,7 @@
 from extensions import db
 from flask_login import UserMixin
 from extensions import login_manager
-
+from datetime import date
 
 class User(db.Model, UserMixin):
     user_id = db.Column(db.Integer, primary_key=True)
@@ -23,6 +23,9 @@ def load_user(user_id):
 class Workouts(db.Model):
     workout_id = db.Column(db.Integer, primary_key=True)
     workout_name = db.Column(db.String(255), nullable=False)
+    day_of_week = db.Column(db.Integer, nullable=False)
+    start_time = db.Column(db.Time, nullable=False)
+    completed_on = db.Column(db.Date, nullable=False)
     duration = db.Column(db.Integer, nullable=False)
     equipment = db.Column(db.String(255), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
@@ -39,7 +42,6 @@ class Eating_plans(db.Model):
     plan_name = db.Column(db.String(255), nullable=False)
     total_calories = db.Column(db.Integer)
     macros = db.Column(db.Numeric(12, 2))
-    equipment = db.Column(db.String(255), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
 
     def __repr__(self):
@@ -49,6 +51,22 @@ class Eating_plans(db.Model):
             f"equipment='{self.equipment}', user_id={self.user_id})"
         )
 
+class Meal(db.Model):
+    meal_id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
+    meal_name = db.Column(db.String(255))
+    eaten_on = db.Column(db.Date, nullable=False, default=date.today)
+    calories = db.Column(db.Integer, nullable=False)
+    protein = db.Column(db.Numeric(8, 2), nullable=False, default=0)
+    fat = db.Column(db.Numeric(8, 2), nullable=False, default=0)
+    carbs = db.Column(db.Numeric(8, 2), nullable=False, default=0)
+
+    def __repr__(self):
+        return (
+            f"meal_id(id={self.meal_id}, user_id='{self.user_id}', meal_name='{self.meal_name}', "
+            f"eaten_on={self.eaten_on}, calories={self.calories}, protein={self.protein}, "
+            f"fat='{self.fat}', carbs={self.carbs})"
+        )
 
 class Article(db.Model):
     article_id = db.Column(db.Integer, primary_key=True)

@@ -3,9 +3,10 @@ from flask import Flask, render_template, jsonify, request, session, redirect, u
 from datetime import date
 from forms import RegistrationForm, LoginForm
 from extensions import db, bcrypt
-from models import User
+from models import User, Workouts, Meal, Eating_plans
 from extensions import login_manager
 from flask_login import login_required, current_user, login_user, logout_user
+from sqlalchemy import func
 app = Flask(__name__)
 
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
@@ -17,8 +18,69 @@ login_manager.init_app(app)
 @app.route('/home')
 @login_required
 def home():
+    user_id = current_user.user_id
+    today = date.today()
 
-    return render_template('home.html', title='Home')
+    # Tick / untick a workout (sent by dashboard.js)
+    if request.method == "POST":
+        workout = Workouts.query.filter_by(
+            workout_id=request.form["workout_id"], user_id=user_id
+        ).first_or_404()
+        workout.completed_on = today if request.form["done"] == "true" else None
+        db.session.commit()
+        return "", 204
+
+    # Nutrition: sum of calories eaten today, average grams per meal
+    calories, protein, fat, carbs = (
+        db.session.query(
+            func.coalesce(func.sum(Meal.calories), 0),
+            func.coalesce(func.avg(Meal.protein), 0),
+            func.coalesce(func.avg(Meal.fat), 0),
+            func.coalesce(func.avg(Meal.carbs), 0),
+        )
+        .filter(Meal.user_id == user_id, Meal.eaten_on == today)
+        .one()
+    )
+
+    # Calorie goal = total_calories on the user's most recent eating plan
+    plan = (
+        Eating_plans.query.filter_by(user_id=user_id)
+        .order_by(Eating_plans.eating_plans_id.desc())
+        .first()
+    )
+    goal = plan.total_calories if plan and plan.total_calories else 0
+
+    # Workouts scheduled for today (Monday = 0)
+    workouts = (
+        Workouts.query.filter_by(user_id=user_id, day_of_week=today.weekday())
+        .order_by(Workouts.start_time)
+        .all()
+    )
+
+    dashboard = {
+        "goal": float(goal),
+        "consumed": float(calories),
+        "macros": {
+            "protein": float(protein),
+            "fat": float(fat),
+            "carbs": float(carbs),
+        },
+        "today": today.weekday(),
+        "workouts": [
+            {
+                "id": w.workout_id,
+                "name": w.workout_name,
+                "time": str(w.start_time)[:5] if w.start_time else "",
+                "done": w.completed_on == today,
+            }
+            for w in workouts
+        ],
+    }
+
+    # Live refresh: dashboard.js polls "/?dashboard=json"
+    if request.args.get("dashboard") == "json":
+        return jsonify(dashboard)
+    return render_template('home.html', title='Home', dashboard=dashboard)
 @app.route('/sign-up', methods=['GET', 'POST'])
 def signup():
     if current_user.is_authenticated:

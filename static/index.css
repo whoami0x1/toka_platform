@@ -100,3 +100,69 @@ ul {
     margin-right: -10px;
     color: #092E66;
 }
+
+.articles-container {
+    display: flex;
+    justify-content: center;
+
+}
+
+.article-preview-card {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    margin: 80px;
+}
+
+.article-preview-image {
+    margin-bottom: 20px;
+}
+
+.article-preview-card h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.article-preview-card p {
+    color: #555555;
+    font-size: 13px;
+    margin-bottom: 40px;
+}
+
+.article-preview-card a {
+    color: #0033FF;
+    font-weight:700;
+    margin-top: auto;
+}
+
+.workouts-preview-container {
+    background-color: #092E66;
+    height: 500px;
+}
+
+.workouts-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.workouts-text-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 300px;
+    margin: 0 150px;
+    color: white;
+}
+
+.workouts-text-content p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.explore-button {
+    background-color: #D2E4FF;
+    color: black;
+    width: 120px;
+}

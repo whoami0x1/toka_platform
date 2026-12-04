@@ -9,6 +9,91 @@
         <h2>FITNESS</h2>
     </div>
 
-
 </div>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+<main class="dashboard" data-dashboard='{{ dashboard | tojson }}'>
+
+  <!-- Nutrition card -->
+  <section class="card">
+    <h2>Nutrition</h2>
+
+    <h3>Calories</h3>
+    <div class="track calorie-bar" role="progressbar" aria-label="Calories eaten today">
+      <div class="fill calories"></div>
+    </div>
+
+    <h3 class="big">Macros</h3>
+    <div class="macros">
+      <div class="track">
+        <div class="fill protein" data-macro="protein"></div>
+        <div class="fill fat" data-macro="fat"></div>
+        <div class="fill carbs" data-macro="carbs"></div>
+      </div>
+
+      <ul class="legend">
+        <li>Protein <i class="protein"></i></li>
+        <li>Fat <i class="fat"></i></li>
+        <li>Carbs <i class="carbs"></i></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Workouts card -->
+  <section class="card">
+    <h2>Workouts</h2>
+
+    <ul class="week" aria-label="Days of the week">
+      <li data-day="0">M</li>
+      <li data-day="1">T</li>
+      <li data-day="2">W</li>
+      <li data-day="3">T</li>
+      <li data-day="4">F</li>
+      <li data-day="5">S</li>
+      <li data-day="6">S</li>
+    </ul>
+
+    <h3 class="big">Today</h3>
+    <ul class="workouts"></ul>
+
+    <a class="btn" href="#">View Workouts</a>
+  </section>
+
+</main>
+
+<div class="articles-container">
+  <div class="article-preview-card">
+    <img class="article-preview-image" src="static/img/article_page_1.png">
+    <h1>Best resistance training advice in 2026</h1>
+    <p>Published by ToKa fitness: 18/11/26</p>
+    <a href="#">View here</a>
+  </div>
+
+  <div class="article-preview-card">
+    <img class="article-preview-image" src="static/img/article_page_2.png">
+    <h1>Cardiovascular health: what the latest research tells us</h1>
+    <p>Published by ToKa fitness: 16/11/26</p>
+    <a href="#">View here</a>
+  </div>
+
+  <div class="article-preview-card">
+    <img class="article-preview-image" src="static/img/article_page_3.png">
+    <h1>How to lose body fat in five simple exercises</h1>
+    <p>Published by ToKa fitness: 15/11/26</p>
+    <a href="#">View here</a>
+  </div>
+</div>
+
+<div class="workouts-preview-container">
+  <div class="workouts-text-wrapper">
+    <div class="workouts-text-content">
+      <h1>Customize your workouts</h1>
+      <p>Your goals. Your pace. Build a routine that fits your life, keeps you motivated, and makes every session count. Start becoming your strongest self today.</p>
+    </div>
+    <button class="explore-button">Explore</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
 {% endblock %}
