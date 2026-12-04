@@ -10,13 +10,15 @@ class User(db.Model, UserMixin):
     password_hash = db.Column(db.String(255), nullable=False)
     stripe_customer_id = db.Column(db.String(255), unique=True)
 
-    @login_manager.user_loader
-    def load_user(user_id):
-        return db.session.get(User, int(user_id))
+    def get_id(self):
+        return str(self.user_id)
 
     def __repr__(self):
         return f"User(id={self.user_id}, username='{self.username}', email='{self.email}')"
 
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, int(user_id))
 
 class Workouts(db.Model):
     workout_id = db.Column(db.Integer, primary_key=True)

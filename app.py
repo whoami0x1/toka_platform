@@ -37,14 +37,20 @@ def signup():
 def login():
     if current_user.is_authenticated:
         return redirect(url_for('home'))
+
     form = LoginForm()
     if form.validate_on_submit():
         user = User.query.filter((User.username == form.login.data) | (User.email == form.login.data)).first()
-        print("USER FOUND: ", user)
+
         if user and bcrypt.check_password_hash(user.password_hash, form.password.data):
+            login_user(user, remember=True)
+            next_page = request.args.get('next')
+            if next_page and next_page.startswith('/') and not next_page.startswith('//'):
+                return redirect(next_page)
             return redirect(url_for('home'))
 
         flash("Invalid login details")
+
     return render_template('login.html', title='Login', form=form)
 @app.route('/reset', methods=['POST', 'GET'])
 def reset():
