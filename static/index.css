@@ -259,5 +259,83 @@ a {
     height: 18px;
 }
 
+/* Upgrade CSS */
+.upgrade-tier-display h2 {
+    font-family: "Space Grotesk", sans-serif;
+    letter-spacing: 2px;
+    font-size: 20px;
+    margin: 20px;
+}
+
+.upgrade-tier-display h1 {
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.header-container-upgrade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 60px;
+}
+
+.header-container-upgrade h1 {
+    font-size: 27px;
+}
+
+.tier-container {
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    min-height: 390px;
+    margin: 30px auto;
+}
+
+.tier-container-upgrade {
+    min-height: 550px;
+    width: 68%;
+    margin-bottom: 200px;
+}
+
+.tier-card-control {
+    background-color: #D2E4FF;
+    border-radius: 20px;
+    min-height: 350px;
+    padding: 10px 45px 20px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+}
+
+.tier-card-control-upgrade {
+    min-height: 500px;
+}
+
+.black {
+    background-color: #092E66;
+    color: white;
+}
+
+.tier-card-control ul {
+    list-style-type: circle;
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.tier-card-control a {
+    color: white;
+}
+
+.tier-card-control button {
+    background-color: #000000;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    height: 40px;
+    width: 70%;
+    margin-top: auto;
+}
 
 

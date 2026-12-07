@@ -1,6 +1,7 @@
 {% extends 'layouts.html' %}
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', filename='account.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='activity.css') }}">
 
 <div class="account-info-container">
     <div class="account-info-content">
@@ -22,12 +23,67 @@
             <img class="edit-icon" src="static/img/edit-icon.png">
         </div>
     </div>
+    <a href="{{ url_for('logout') }}"><button class="logout-user">Logout</button></a>
 </div>
 
-<div class="account-activity-container">
-    <div>
-        
+<div class="activity-box">
+    <div class="activity-tabs" role="tablist">
+        <button class="activity-tab" role="tab" aria-selected="false" data-panel="activity-workouts">Workouts</button>
+        <button class="activity-tab" role="tab" aria-selected="false" data-panel="activity-eating-plans">Eating Plans</button>
+        <button class="activity-tab active" role="tab" aria-selected="true" data-panel="activity-comments">Comments</button>
+        <button class="activity-tab" role="tab" aria-selected="false" data-panel="activity-upvotes">Upvotes</button>
+    </div>
+
+    <div class="activity-body">
+        <div class="activity-panel" id="activity-workouts" role="tabpanel" hidden>
+            <h3 class="activity-date">Today</h3>
+            <div class="activity-card">
+                <p>Completed Upper Body Strength.</p>
+            </div>
+            <h3 class="activity-date">Two days ago</h3>
+            <div class="activity-card">
+                <p>Completed Full Body Circuit.</p>
+            </div>
+        </div>
+
+        <div class="activity-panel" id="activity-eating-plans" role="tabpanel" hidden>
+            <h3 class="activity-date">Last week</h3>
+            <div class="activity-card">
+                <p>Started the High Protein Meal Plan.</p>
+            </div>
+        </div>
+
+        <div class="activity-panel" id="activity-comments" role="tabpanel">
+            <h3 class="activity-date">Two days ago</h3>
+            <div class="activity-card">
+                <button class="activity-edit" type="button" aria-label="Edit comment">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                    </svg>
+                </button>
+                <p>I used this technique yesterday and I must say that it was really hard going. Made the workout feel a lot more intense... but on the other hand I have never felt better! Highly recommend for those who can handle a little soreness. You will come out of the other end of it satisfied. Thanks ToKa, articles are straight to the point like usual.</p>
+                <div class="activity-actions">
+                    <span>...</span>
+                    <button class="activity-delete" type="button">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="activity-panel" id="activity-upvotes" role="tabpanel" hidden>
+            <h3 class="activity-date">Yesterday</h3>
+            <div class="activity-card">
+                <p>Upvoted a comment on "Why Consistency Beats Perfection".</p>
+            </div>
+        </div>
+
+        <div class="activity-nav">
+            <button class="activity-arrow disabled" type="button" aria-label="Previous page">&larr;</button>
+            <button class="activity-arrow" type="button" aria-label="Next page">&rarr;</button>
+        </div>
     </div>
 </div>
+
+<script src="{{ url_for('static', filename='activity.js') }}" defer></script>
 <script src="{{ url_for('static', filename='edits.js') }}" defer></script>
 {% endblock %}

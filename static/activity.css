@@ -1,0 +1,146 @@
+.activity-box {
+    margin-top: 50px;
+    border: 1px solid #E3E3E3;
+    border-radius: 6px;
+    background: #F7F7F7;
+    overflow: hidden;
+}
+
+.activity-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #EAEAEA;
+}
+
+.activity-tab {
+    height: 60px;
+    border: none;
+    border-top: 4px solid transparent;
+    border-right: 1px solid #DADADA;
+    background: #EAEAEA;
+    font: inherit;
+    font-weight: 700;
+    color: black;
+    cursor: pointer;
+}
+
+.activity-tab:last-child {
+    border-right: none;
+}
+
+.activity-tab.active {
+    background: #F7F7F7;
+    border-top-color: #092E66;
+}
+
+.activity-body {
+    position: relative;
+    padding: 30px 40px 90px;
+}
+
+.activity-panel[hidden] {
+    display: none;
+}
+
+.activity-date {
+    font-size: 16px;
+    margin: 0 0 20px;
+}
+
+.activity-card {
+    position: relative;
+    background: white;
+    border: 1px solid #E3E3E3;
+    border-radius: 6px;
+    padding: 20px 60px 16px 20px;
+    margin-bottom: 30px;
+}
+
+.activity-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #444444;
+}
+
+.activity-edit {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    border: none;
+    background: none;
+    color: #555555;
+    cursor: pointer;
+}
+
+.activity-edit:hover {
+    color: #092E66;
+}
+
+.activity-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 12px;
+    font-size: 12px;
+    color: #888888;
+}
+
+.activity-delete {
+    border: none;
+    background: none;
+    font: inherit;
+    color: #888888;
+    cursor: pointer;
+}
+
+.activity-delete:hover {
+    color: #B00020;
+}
+
+.activity-nav {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.activity-arrow {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #D2E4FF;
+    color: #092E66;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.activity-arrow:hover {
+    background: #092E66;
+    color: #FFFFFF;
+}
+
+.activity-arrow.disabled {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .activity-tab {
+        font-size: 12px;
+    }
+
+    .activity-body {
+        padding: 24px 16px 90px;
+    }
+
+    .activity-nav {
+        left: 16px;
+        right: 16px;
+    }
+}

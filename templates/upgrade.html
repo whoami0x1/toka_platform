@@ -1,4 +1,34 @@
 {% extends 'layouts.html' %}
 {% block content %}
+<section class="upgrade-tier-display">
+    <div class="header-container-upgrade">
+        <h1>Upgrade</h1>
+    </div>
+    <div class="container-flex">
+        <div class="tier-container tier-container-upgrade">
+            <div class="tier-card-control tier-card-control-upgrade">
+                <h2>ToKa</h2>
+                <h1>Free tier</h1>
+                <ul>
+                    <li>Access to workshops</li>
+                    <li>Community content</li>
+                    <li>Bookable workshops</li>
+                    <li>Project information and safety guidance</li>
+                </ul>
+                <button><a href="{{ url_for('upgrade') }}">Upgrade now</a></button>
+            </div>
 
+            <div class="tier-card-control tier-card-control-upgrade black">
+                <h2>ToKa</h2>
+                <h1>Paid tier</h1>
+                <ul>
+                    <li>Customize projects</li>
+                    <li>Equipment checklists</li>
+                    <li>Tutorials for each workshop</li>
+                </ul>
+                <button><a href="{{ url_for('upgrade') }}">Upgrade now</a></button>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

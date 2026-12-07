@@ -1,5 +1,5 @@
 .account-info-container {
-    margin: 0 65px;
+    margin: 35px 65px;
 }
 
 .account-info-content h1 {
@@ -10,7 +10,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 50px;
 }
 
 .account-info-section label {
@@ -56,4 +56,13 @@
 
 .account-info-section.editing .edit-icon {
     opacity: 1;
+}
+
+.logout-user {
+    background-color: #092E66;
+    color: #f3f3f3;
+    width: 100px;
+    height: 40px;
+    border: 1px solid #092E66;
+    cursor: pointer;
 }
