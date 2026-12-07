@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='accessibility.css') }}">
     {% if title %}
         <title>Toka Fitness | {{ title }}</title>
     {% else %}
@@ -25,7 +26,17 @@
                 </ul>
 
                 <div class="image-container">
-                    <img class="navbar-image-disability" src="{{ url_for('static', filename='img/disability-icon.png') }}">
+                    <div class="a11y">
+                        <button id="a11y-toggle" class="a11y-toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" aria-label="Accessibility options">
+                            <img class="navbar-image-disability" src="{{ url_for('static', filename='img/disability-icon.png') }}" alt="">
+                        </button>
+                        <div id="a11y-panel" class="a11y-panel" hidden>
+                            <span class="a11y-label">Text size</span>
+                            <button id="a11y-smaller" type="button" aria-label="Decrease text size">A-</button>
+                            <button id="a11y-larger" type="button" aria-label="Increase text size">A+</button>
+                            <button id="a11y-contrast" type="button" aria-pressed="false">High contrast</button>
+                        </div>
+                    </div>
                     <img class="navbar-image-search" src="{{ url_for('static', filename='img/search-icon.png') }}">
                     <a href="{{ url_for('account') }}"><img class="navbar-image-account" src="{{ url_for('static', filename='img/account-icon.png') }}"></a>
                 </div>
@@ -55,5 +66,6 @@
         </div>
     </div>
     <script src="{{ url_for('static', filename='index.js') }}"></script>
+    <script src="{{ url_for('static', filename='accessibility.js') }}"></script>
 </body>
 </html>
