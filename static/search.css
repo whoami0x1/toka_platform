@@ -1,0 +1,114 @@
+/* Search toggle + pop-up panel */
+.site-search {
+    position: relative;
+    display: inline-block;
+}
+
+.site-search-toggle {
+    background: none;
+    border: 0;
+    padding: 4px;
+    cursor: pointer;
+    color: inherit;
+}
+
+.site-search-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1000;
+    width: min(420px, calc(100vw - 32px));
+    padding: 12px 16px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.site-search-panel[hidden] {
+    display: none;
+}
+
+.site-search-panel form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.site-search-panel input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: .8rem;
+    padding: 8px 4px;
+    border: 0;
+    background: transparent;
+    color: #111;
+}
+
+.site-search-panel form button {
+    font: inherit;
+    font-size: .75rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    background: #d2e4ff;
+    color: #0a2a5e;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.site-search-panel form button:hover {
+    background: #bfd7fb;
+}
+
+/* Live results */
+.site-search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-search-results:not(:empty) {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #ececec;
+}
+
+.site-search-results a,
+.site-search-results .none {
+    display: block;
+    padding: 8px 10px;
+    font-size: .8rem;
+    border-radius: 4px;
+}
+
+.site-search-results a {
+    color: #111;
+    text-decoration: none;
+}
+
+.site-search-results a:hover,
+.site-search-results a:focus-visible {
+    background: #f3f3f3;
+}
+
+.site-search-results .none {
+    color: #555;
+}
+
+.site-search-toggle:focus-visible,
+.site-search-panel input:focus-visible,
+.site-search-panel button:focus-visible,
+.site-search-results a:focus-visible {
+    outline: 2px solid #2ea6ff;
+    outline-offset: 2px;
+}
+
+/* Works with the accessibility panel's high-contrast mode */
+html.high-contrast .site-search-results a:hover,
+html.high-contrast .site-search-results a:focus-visible {
+    background-color: #fff !important;
+    color: #000 !important;
+}

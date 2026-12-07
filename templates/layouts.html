@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='accessibility.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
     {% if title %}
         <title>Toka Fitness | {{ title }}</title>
     {% else %}
@@ -37,12 +38,34 @@
                             <button id="a11y-contrast" type="button" aria-pressed="false">High contrast</button>
                         </div>
                     </div>
-                    <img class="navbar-image-search" src="{{ url_for('static', filename='img/search-icon.png') }}">
+
+                    <div class="site-search">
+                        <button class="site-search-toggle" type="button" aria-expanded="false" aria-label="Search">
+                            <img class="navbar-image-search" src="{{ url_for('static', filename='img/search-icon.png') }}" alt="">
+                        </button>
+                        <div class="site-search-panel" hidden>
+                            <form role="search">
+                                <input type="search" placeholder="Search ToKa Fitness" aria-label="Search ToKa Fitness" autocomplete="off">
+                                <button type="submit">Search</button>
+                            </form>
+                            <ul class="site-search-results"></ul>
+                        </div>
+                    </div>
+
                     <a href="{{ url_for('account') }}"><img class="navbar-image-account" src="{{ url_for('static', filename='img/account-icon.png') }}"></a>
                 </div>
             </div>
         </div>
     </nav>
+
+    <script type="application/json" id="site-search-index">
+    [
+        {"title": "Home", "url": "{{ url_for('home') }}", "keywords": "dashboard workouts nutrition meals calories macros progress"},
+        {"title": "Articles", "url": "{{ url_for('articles') }}", "keywords": "reading fitness tips guides training"},
+        {"title": "Upgrade", "url": "{{ url_for('upgrade') }}", "keywords": "premium paid plan subscription pricing"},
+        {"title": "Account", "url": "{{ url_for('account') }}", "keywords": "profile settings username email password logout activity"}
+    ]
+    </script>
 
     {% block content %}{% endblock %}
     <!-- Page footer -->
@@ -67,5 +90,6 @@
     </div>
     <script src="{{ url_for('static', filename='index.js') }}"></script>
     <script src="{{ url_for('static', filename='accessibility.js') }}"></script>
+    <script src="{{ url_for('static', filename='search.js') }}"></script>
 </body>
 </html>
