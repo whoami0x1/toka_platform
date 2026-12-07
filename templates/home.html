@@ -1,5 +1,15 @@
 {% extends 'layouts.html' %}
 {% block content %}
+<div class="home-page-container">
+    <div class="home-page-title">
+        <img src="{{ url_for('static', filename='img/toka_logo.png') }}">
+        <h1>ToKa</h1>
+    </div>
+    <div class="fitness-container">
+        <h2>FITNESS</h2>
+    </div>
+</div>
+
 <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
 
 <main class="dashboard" data-dashboard='{{ dashboard | tojson }}'>
@@ -56,21 +66,21 @@
     <img class="article-preview-image" src="static/img/article_page_1.png">
     <h1>Best resistance training advice in 2026</h1>
     <p>Published by ToKa fitness: 18/11/26</p>
-    <a href="{{ url_for('articles') }}">View here</a>
+    <a href="{{ url_for('articles', article_id=43) }}">View here</a>
   </div>
 
   <div class="article-preview-card">
     <img class="article-preview-image" src="static/img/article_page_2.png">
     <h1>Cardiovascular health: what the latest research tells us</h1>
     <p>Published by ToKa fitness: 16/11/26</p>
-    <a href="{{ url_for('articles') }}">View here</a>
+    <a href="{{ url_for('articles', article_id=44) }}">View here</a>
   </div>
 
   <div class="article-preview-card">
     <img class="article-preview-image" src="static/img/article_page_3.png">
     <h1>How to lose body fat in five simple exercises</h1>
     <p>Published by ToKa fitness: 15/11/26</p>
-    <a href="{{ url_for('articles') }}">View here</a>
+    <a href="{{ url_for('articles', article_id=45) }}">View here</a>
   </div>
 </div>
 

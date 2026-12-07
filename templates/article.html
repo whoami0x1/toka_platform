@@ -1,0 +1,20 @@
+{% extends 'layouts.html' %}
+
+{% block title %}{{ article.title }} | ToKa Fitness{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='articles.css') }}">
+
+<article class="article-detail">
+  <a class="back-link" href="{{ url_for('articles') }}">&larr; Back to articles</a>
+
+  <img src="{{ url_for('static', filename='img/article_page_' ~ ((article.article_id - 1) % 3 + 1) ~ '.png') }}" alt="">
+
+  <h1>{{ article.title }}</h1>
+  <p class="article-meta">Published by ToKa fitness: {{ article.date_published.strftime('%d/%m/%y') }}</p>
+
+  {% for paragraph in paragraphs %}
+    <p>{{ paragraph }}</p>
+  {% endfor %}
+</article>
+{% endblock %}

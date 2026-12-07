@@ -16,7 +16,7 @@ db.init_app(app)
 bcrypt.init_app(app)
 login_manager.init_app(app)
 @app.route('/')
-@app.route('/home')
+@app.route('/home', methods=['GET', 'POST'])
 @login_required
 def home():
     user_id = current_user.user_id
@@ -127,46 +127,22 @@ def account():
 @app.route('/articles')
 @login_required
 def articles():
-    all_articles = Article.query.order_by(
+    page = request.args.get('page', 1, type=int)
+    pagination = Article.query.order_by(
         Article.date_published.desc(), Article.article_id.desc()
-    ).all()
-    return render_template('articles.html', title='Articles', articles=all_articles)
+    ).paginate(page=page, per_page=9, error_out=False)
+    return render_template('articles.html', title='Articles', pagination=pagination)
 
-ARTICLE_IMAGES = 3
-
-@app.route("/articles/<int:article_id>")
+@app.route('/articles/<int:article_id>')
 @login_required
-def view_article(article_id):
-    article = db.session.get(Article, article_id)
-    if article is None:
+def article(article_id):
+    item = db.session.get(Article, article_id)
+    if item is None:
         abort(404)
-
-    ids = [
-        row.article_id
-        for row in db.session.query(Article.article_id).order_by(
-            Article.date_published.desc(), Article.article_id.desc()
-        )
-    ]
-    position = ids.index(article_id)
-    prev_id = ids[(position - 1) % len(ids)]
-    next_id = ids[(position + 1) % len(ids)]
-
     paragraphs = [
-        p.strip() for p in re.split(r"\n\s*\n", article.content) if p.strip()
+        p.strip() for p in re.split(r"\n\s*\n", item.content) if p.strip()
     ]
-    image_number = (article_id - 1) % ARTICLE_IMAGES + 1
-
-    return render_template(
-        "article.html",
-        title=article.title,
-        article=article,
-        paragraphs=paragraphs,
-        image_number=image_number,
-        prev_id=prev_id,
-        next_id=next_id,
-        position=position + 1,
-        total=len(ids),
-    )
+    return render_template('article.html', title=item.title, article=item, paragraphs=paragraphs)
 
 @app.route('/upgrade', methods=['GET', 'POST'])
 @login_required

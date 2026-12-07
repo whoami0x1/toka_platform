@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="static/index.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
     {% if title %}
         <title>Toka Fitness | {{ title }}</title>
     {% else %}
@@ -10,11 +10,10 @@
     {% endif %}
 </head>
 <body>
-    <script src="static/index.js"></script>
     <nav>
         <div class="navigation-bar">
             <div class="nav-content">
-                <img class="toka_logo_nav" src="static/img/toka_logo.png">
+                <img class="toka_logo_nav" src="{{ url_for('static', filename='img/toka_logo.png') }}">
                 <div class="toka-text-nav">
                     <h1>ToKa</h1>
                     <h2>FITNESS</h2>
@@ -26,29 +25,19 @@
                 </ul>
 
                 <div class="image-container">
-                    <img class="navbar-image-disability" src="static/img/disability-icon.png">
-                    <img class="navbar-image-search" src="static/img/search-icon.png">
-                    <a href="{{ url_for('account') }}"><img class="navbar-image-account" src="static/img/account-icon.png"></a>
+                    <img class="navbar-image-disability" src="{{ url_for('static', filename='img/disability-icon.png') }}">
+                    <img class="navbar-image-search" src="{{ url_for('static', filename='img/search-icon.png') }}">
+                    <a href="{{ url_for('account') }}"><img class="navbar-image-account" src="{{ url_for('static', filename='img/account-icon.png') }}"></a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <div class="home-page-container">
-        <div class="home-page-title">
-            <img src="static/img/toka_logo.png">
-            <h1>ToKa</h1>
-        </div>
-        <div class="fitness-container">
-            <h2>FITNESS</h2>
-        </div>
-    </div>
-
     {% block content %}{% endblock %}
     <!-- Page footer -->
     <div class="footer-container">
         <div class="footer-brand">
-            <img src="static/img/toka_white_logo.png" class="toka-footer-logo">
+            <img src="{{ url_for('static', filename='img/toka_white_logo.png') }}" class="toka-footer-logo">
             <div class="footer-content">
                 <h1>ToKa</h1>
                 <h2>FITNESS</h2>
@@ -57,13 +46,14 @@
         </div>
 
         <div class="social-icons">
-            <a href="#" class="social-icon" aria-label="Facebook"><img src="static/img/facebook_icon.png" alt="Facebook"></a>
-            <a href="#" class="social-icon" aria-label="LinkedIn"><img src="static/img/linkedin_icon.png" alt="LinkedIn"></a>
-            <a href="#" class="social-icon" aria-label="YouTube"><img src="static/img/youtube_icon.png" alt="YouTube"></a>
-            <a href="#" class="social-icon" aria-label="X"><img src="static/img/x_icon.png" alt="X"></a>
-            <a href="#" class="social-icon" aria-label="Instagram"><img src="static/img/instagram_icon.png" alt="Instagram"></a>
-            <a href="#" class="social-icon" aria-label="TikTok"><img src="static/img/tiktok_icon.png" alt="TikTok"></a>
+            <a href="#" class="social-icon" aria-label="Facebook"><img src="{{ url_for('static', filename='img/facebook_icon.png') }}" alt="Facebook"></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><img src="{{ url_for('static', filename='img/linkedin_icon.png') }}" alt="LinkedIn"></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><img src="{{ url_for('static', filename='img/youtube_icon.png') }}" alt="YouTube"></a>
+            <a href="#" class="social-icon" aria-label="X"><img src="{{ url_for('static', filename='img/x_icon.png') }}" alt="X"></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><img src="{{ url_for('static', filename='img/instagram_icon.png') }}" alt="Instagram"></a>
+            <a href="#" class="social-icon" aria-label="TikTok"><img src="{{ url_for('static', filename='img/tiktok_icon.png') }}" alt="TikTok"></a>
         </div>
     </div>
+    <script src="{{ url_for('static', filename='index.js') }}"></script>
 </body>
 </html>
