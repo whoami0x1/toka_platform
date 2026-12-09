@@ -21,6 +21,7 @@ login_manager.init_app(app)
 def home():
     user_id = current_user.user_id
     today = date.today()
+    is_paid = current_user.is_paid
 
     # Tick / untick a workout (sent by dashboard.js)
     if request.method == "POST":
@@ -30,6 +31,18 @@ def home():
         workout.completed_on = today if request.form["done"] == "true" else None
         db.session.commit()
         return "", 204
+
+    if not is_paid:
+        if request.args.get("dashboard") == "json":
+            abort(403)
+        empty = {
+            "goal": 0,
+            "consumed": 0,
+            "macros": {"protein": 0, "fat": 0, "carbs": 0},
+            "today": today.weekday(),
+            "workouts": [],
+        }
+        return render_template('home.html', title='Home', dashboard=empty, is_paid=False)
 
     # Nutrition: sum of calories eaten today, average grams per meal
     calories, protein, fat, carbs = (

@@ -1,7 +1,7 @@
 from extensions import db
 from flask_login import UserMixin
 from extensions import login_manager
-from datetime import date
+from datetime import date, datetime
 
 class User(db.Model, UserMixin):
     user_id = db.Column(db.Integer, primary_key=True)
@@ -12,6 +12,15 @@ class User(db.Model, UserMixin):
 
     def get_id(self):
         return str(self.user_id)
+
+    @property
+    def is_paid(self):
+        active = Subscription.query.filter(
+            Subscription.user_id == self.user_id,
+            Subscription.subscription_status.is_(True),
+            db.or_(Subscription.end_date.is_(None), Subscription.end_date > datetime.utcnow()),
+        ).first()
+        return active is not None
 
     def __repr__(self):
         return f"User(id={self.user_id}, username='{self.username}', email='{self.email}')"

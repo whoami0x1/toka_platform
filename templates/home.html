@@ -12,7 +12,7 @@
 
 <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
 
-<main class="dashboard" data-dashboard='{{ dashboard | tojson }}'>
+<main class="dashboard{% if not is_paid %} locked{% endif %}" data-dashboard='{{ dashboard | tojson }}'>
 
   <!-- Nutrition card -->
   <section class="card">
@@ -37,6 +37,11 @@
         <li>Carbs <i class="carbs"></i></li>
       </ul>
     </div>
+
+    {% if not is_paid %}
+    <button class="lock-overlay" type="button" data-upgrade-open aria-label="Upgrade to unlock nutrition">
+    </button>
+    {% endif %}
   </section>
 
   <!-- Workouts card -->
@@ -57,30 +62,61 @@
     <ul class="workouts"></ul>
 
     <a class="btn" href="#">View Workouts</a>
+
+    {% if not is_paid %}
+    <button class="lock-overlay" type="button" data-upgrade-open aria-label="Upgrade to unlock workouts">
+    </button>
+    {% endif %}
   </section>
 
 </main>
 
+{% if not is_paid %}
+<div class="upgrade-modal" id="upgrade-modal" hidden>
+  <div class="upgrade-modal-box" role="dialog" aria-modal="true" aria-labelledby="upgrade-modal-title">
+    <h2 id="upgrade-modal-title">Unlock your dashboards</h2>
+    <p>Customisable workouts and nutrition plans are part of the paid tier.</p>
+    <div class="upgrade-modal-actions">
+      <a class="upgrade-modal-primary" href="{{ url_for('upgrade') }}">Upgrade now</a>
+      <button type="button" data-upgrade-close>Not now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var modal = document.getElementById("upgrade-modal");
+  function setOpen(open) { modal.hidden = !open; }
+  document.querySelectorAll("[data-upgrade-open]").forEach(function (b) {
+    b.addEventListener("click", function () { setOpen(true); });
+  });
+  modal.querySelector("[data-upgrade-close]").addEventListener("click", function () { setOpen(false); });
+  modal.addEventListener("click", function (e) { if (e.target === modal) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+})();
+</script>
+{% endif %}
+
 <div class="articles-container">
   <div class="article-preview-card">
-    <img class="article-preview-image" src="static/img/article_page_1.png">
+    <img class="article-preview-image" src="{{ url_for('static', filename='img/article_page_1.png') }}">
     <h1>Best resistance training advice in 2026</h1>
     <p>Published by ToKa fitness: 18/11/26</p>
-    <a href="{{ url_for('articles', article_id=43) }}">View here</a>
+    <a href="{{ url_for('article', article_id=43) }}">View here</a>
   </div>
 
   <div class="article-preview-card">
-    <img class="article-preview-image" src="static/img/article_page_2.png">
+    <img class="article-preview-image" src="{{ url_for('static', filename='img/article_page_2.png') }}">
     <h1>Cardiovascular health: what the latest research tells us</h1>
     <p>Published by ToKa fitness: 16/11/26</p>
-    <a href="{{ url_for('articles', article_id=44) }}">View here</a>
+    <a href="{{ url_for('article', article_id=44) }}">View here</a>
   </div>
 
   <div class="article-preview-card">
-    <img class="article-preview-image" src="static/img/article_page_3.png">
+    <img class="article-preview-image" src="{{ url_for('static', filename='img/article_page_3.png') }}">
     <h1>How to lose body fat in five simple exercises</h1>
     <p>Published by ToKa fitness: 15/11/26</p>
-    <a href="{{ url_for('articles', article_id=45) }}">View here</a>
+    <a href="{{ url_for('article', article_id=45) }}">View here</a>
   </div>
 </div>
 
@@ -96,7 +132,7 @@
     </div>
   </div>
 
-  <img class="workouts-preview-img" src="static/img/workouts_page_preview.png" alt="Workouts page preview">
+  <img class="workouts-preview-img" src="{{ url_for('static', filename='img/workouts_page_preview.png') }}" alt="Workouts page preview">
 
 </section>
 
