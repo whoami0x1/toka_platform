@@ -1,5 +1,6 @@
 {% extends 'layouts.html' %}
 {% block content %}
+{% set is_paid = current_user.is_paid %}
 <div class="home-page-container">
     <div class="home-page-title">
         <img src="{{ url_for('static', filename='img/toka_logo.png') }}">

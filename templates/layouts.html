@@ -24,6 +24,9 @@
                     <li><a href="{{ url_for('home') }}">Home</a></li>
                     <li><a href="{{ url_for('articles') }}">Articles</a></li>
                     <li><a href="{{ url_for('upgrade') }}">Upgrade</a></li>
+                    {% if current_user.is_authenticated and current_user.is_paid %}
+                    <li><a href="{{ url_for('plans') }}">Plans</a></li>
+                    {% endif %}
                 </ul>
 
                 <div class="image-container">

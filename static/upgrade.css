@@ -1,0 +1,54 @@
+.tier-card-paid {
+    background-color: #092E66;
+    color: #FFFFFF;
+}
+
+.tier-card-control form {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto;
+}
+
+.tier-card-control form button {
+    margin-top: 0;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 700;
+}
+
+.tier-current {
+    margin-top: auto;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.25);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.upgrade-success {
+    max-width: 560px;
+    margin: 80px auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
+.upgrade-success h1 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.upgrade-success p {
+    margin-bottom: 24px;
+    color: #555555;
+    line-height: 1.5;
+}
+
+.upgrade-success-button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: #0A3CFF;
+    color: #FFFFFF;
+    font-weight: 700;
+}

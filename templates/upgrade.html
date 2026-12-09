@@ -1,33 +1,47 @@
 {% extends 'layouts.html' %}
 {% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='upgrade.css') }}">
+
 <section class="upgrade-tier-display">
     <div class="header-container-upgrade">
         <h1>Upgrade</h1>
     </div>
     <div class="container-flex">
         <div class="tier-container tier-container-upgrade">
+
             <div class="tier-card-control tier-card-control-upgrade">
-                <h2>ToKa</h2>
+                <h2>FITNESS</h2>
                 <h1>Free tier</h1>
                 <ul>
-                    <li>Access to workshops</li>
-                    <li>Community content</li>
-                    <li>Bookable workshops</li>
-                    <li>Project information and safety guidance</li>
+                    <li>Access to free articles</li>
+                    <li>Comment on and upvote articles</li>
+                    <li>Account activity tracking</li>
                 </ul>
-                <button><a href="{{ url_for('upgrade') }}">Upgrade now</a></button>
+                {% if current_user.is_paid %}
+                <span class="tier-current">Included in your plan</span>
+                {% else %}
+                <span class="tier-current">Your current plan</span>
+                {% endif %}
             </div>
 
-            <div class="tier-card-control tier-card-control-upgrade black">
-                <h2>ToKa</h2>
+            <div class="tier-card-control tier-card-control-upgrade tier-card-paid">
+                <h2>FITNESS</h2>
                 <h1>Paid tier</h1>
                 <ul>
-                    <li>Customize projects</li>
-                    <li>Equipment checklists</li>
-                    <li>Tutorials for each workshop</li>
+                    <li>Customisable workouts</li>
+                    <li>Eating plans and meal logging</li>
+                    <li>Workout and nutrition dashboards</li>
+                    <li>Premium articles</li>
                 </ul>
-                <button><a href="{{ url_for('upgrade') }}">Upgrade now</a></button>
+                {% if current_user.is_paid %}
+                <span class="tier-current">Your current plan</span>
+                {% else %}
+                <form method="POST" action="{{ url_for('create_checkout_session') }}">
+                    <button type="submit">Upgrade now</button>
+                </form>
+                {% endif %}
             </div>
+
         </div>
     </div>
 </section>

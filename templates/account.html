@@ -24,6 +24,11 @@
         </div>
     </div>
     <a href="{{ url_for('logout') }}"><button class="logout-user">Logout</button></a>
+    {% if current_user.is_paid %}
+    <form method="POST" action="{{ url_for('billing_portal') }}">
+        <button type="submit">Manage subscription</button>
+    </form>
+    {% endif %}
 </div>
 
 <div class="activity-box">

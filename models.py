@@ -34,7 +34,7 @@ class Workouts(db.Model):
     workout_name = db.Column(db.String(255), nullable=False)
     day_of_week = db.Column(db.Integer, nullable=False)
     start_time = db.Column(db.Time, nullable=False)
-    completed_on = db.Column(db.Date, nullable=False)
+    completed_on = db.Column(db.Date)
     duration = db.Column(db.Integer, nullable=False)
     equipment = db.Column(db.String(255), nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
@@ -57,7 +57,6 @@ class Eating_plans(db.Model):
         return (
             f"Eating_plans(id={self.eating_plans_id}, name='{self.plan_name}', "
             f"calories={self.total_calories}, macros={self.macros}, "
-            f"equipment='{self.equipment}', user_id={self.user_id})"
         )
 
 class Meal(db.Model):
@@ -94,7 +93,7 @@ class Article(db.Model):
 class Subscription(db.Model):
     subscription_id = db.Column(db.Integer, primary_key=True)
     user_id = db.Column(db.Integer, db.ForeignKey('user.user_id'), nullable=False)
-    article_id = db.Column(db.Integer, db.ForeignKey('article.article_id'), nullable=False)
+    article_id = db.Column(db.Integer, db.ForeignKey('article.article_id'))
     stripe_subscription_id = db.Column(db.String(255), nullable=False, unique=True)
     start_date = db.Column(db.DateTime, server_default=db.func.now())
     end_date = db.Column(db.DateTime)

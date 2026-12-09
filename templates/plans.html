@@ -1,0 +1,102 @@
+{% extends 'layouts.html' %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='plans.css') }}">
+
+{% macro field(f) %}
+<div class="plans-field">
+    {{ f.label }}
+    {{ f(class_='plans-input') }}
+    {% for error in f.errors %}
+    <span class="plans-error">{{ error }}</span>
+    {% endfor %}
+</div>
+{% endmacro %}
+
+<main class="plans-page">
+    <h1 class="plans-title">My plans</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+    <p class="plans-flash plans-flash-{{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% endwith %}
+
+    <div class="plans-grid">
+
+        <section class="plans-card">
+            <h2>Add a workout</h2>
+            <form method="POST" novalidate>
+                {{ workout_form.hidden_tag() }}
+                {{ field(workout_form.workout_name) }}
+                {{ field(workout_form.duration) }}
+                {{ field(workout_form.equipment) }}
+                {{ field(workout_form.day_of_week) }}
+                {{ field(workout_form.start_time) }}
+                {{ workout_form.submit(class_='plans-button') }}
+            </form>
+
+            <h3>Your workouts</h3>
+            <ul class="plans-list">
+                {% for w in workouts %}
+                <li>
+                    <span>{{ w.workout_name }}</span>
+                    <span class="plans-meta">{{ days[w.day_of_week] if w.day_of_week is not none else '' }}{% if w.start_time %} {{ w.start_time.strftime('%H:%M') }}{% endif %} · {{ w.duration }} min</span>
+                </li>
+                {% else %}
+                <li class="plans-empty">No workouts yet.</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="plans-card">
+            <h2>Add an eating plan</h2>
+            <form method="POST" novalidate>
+                {{ plan_form.hidden_tag() }}
+                {{ field(plan_form.plan_name) }}
+                {{ field(plan_form.total_calories) }}
+                {{ field(plan_form.macros) }}
+                {{ plan_form.submit(class_='plans-button') }}
+            </form>
+
+            <h3>Your eating plans</h3>
+            <p class="plans-note">The newest plan sets your calorie goal on the dashboard.</p>
+            <ul class="plans-list">
+                {% for p in eating_plans %}
+                <li>
+                    <span>{{ p.plan_name }}</span>
+                    <span class="plans-meta">{{ p.total_calories }} kcal</span>
+                </li>
+                {% else %}
+                <li class="plans-empty">No eating plans yet.</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <section class="plans-card">
+            <h2>Log a meal</h2>
+            <form method="POST" novalidate>
+                {{ meal_form.hidden_tag() }}
+                {{ field(meal_form.meal_name) }}
+                {{ field(meal_form.calories) }}
+                {{ field(meal_form.protein) }}
+                {{ field(meal_form.fat) }}
+                {{ field(meal_form.carbs) }}
+                {{ meal_form.submit(class_='plans-button') }}
+            </form>
+
+            <h3>Eaten today</h3>
+            <ul class="plans-list">
+                {% for m in meals %}
+                <li>
+                    <span>{{ m.meal_name }}</span>
+                    <span class="plans-meta">{{ m.calories }} kcal</span>
+                </li>
+                {% else %}
+                <li class="plans-empty">Nothing logged today.</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+    </div>
+</main>
+{% endblock %}

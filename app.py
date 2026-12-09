@@ -1,9 +1,11 @@
 import os
 from flask import Flask, render_template, jsonify, request, session, redirect, url_for, flash, abort
-from datetime import date
+from datetime import date, datetime, timezone
+import stripe
 from forms import RegistrationForm, LoginForm
+from forms_plans import WorkoutForm, EatingPlanForm, MealForm, DAYS
 from extensions import db, bcrypt
-from models import User, Workouts, Meal, Eating_plans, Article
+from models import User, Workouts, Meal, Eating_plans, Article, Subscription
 from extensions import login_manager
 from flask_login import login_required, current_user, login_user, logout_user
 from sqlalchemy import func
@@ -15,6 +17,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///site.db'
 db.init_app(app)
 bcrypt.init_app(app)
 login_manager.init_app(app)
+stripe.api_key = os.environ.get("STRIPE_SECRET_KEY")
 @app.route('/')
 @app.route('/home', methods=['GET', 'POST'])
 @login_required
@@ -95,6 +98,83 @@ def home():
     if request.args.get("dashboard") == "json":
         return jsonify(dashboard)
     return render_template('home.html', title='Home', dashboard=dashboard)
+
+@app.route('/plans', methods=['GET', 'POST'])
+@login_required
+def plans():
+    if not current_user.is_paid:
+        return redirect(url_for('upgrade'))
+
+    user_id = current_user.user_id
+    workout_form = WorkoutForm(prefix='workout')
+    plan_form = EatingPlanForm(prefix='plan')
+    meal_form = MealForm(prefix='meal')
+
+    if workout_form.submit.data and workout_form.validate_on_submit():
+        db.session.add(Workouts(
+            workout_name=workout_form.workout_name.data,
+            duration=workout_form.duration.data,
+            equipment=workout_form.equipment.data,
+            day_of_week=workout_form.day_of_week.data,
+            start_time=workout_form.start_time.data,
+            user_id=user_id,
+        ))
+        db.session.commit()
+        flash('Workout added.', 'success')
+        return redirect(url_for('plans'))
+
+    if plan_form.submit.data and plan_form.validate_on_submit():
+        db.session.add(Eating_plans(
+            plan_name=plan_form.plan_name.data,
+            total_calories=plan_form.total_calories.data,
+            macros=plan_form.macros.data,
+            equipment='',
+            user_id=user_id,
+        ))
+        db.session.commit()
+        flash('Eating plan added. Your calorie goal is updated.', 'success')
+        return redirect(url_for('plans'))
+
+    if meal_form.submit.data and meal_form.validate_on_submit():
+        db.session.add(Meal(
+            meal_name=meal_form.meal_name.data,
+            calories=meal_form.calories.data,
+            protein=meal_form.protein.data,
+            fat=meal_form.fat.data,
+            carbs=meal_form.carbs.data,
+            eaten_on=date.today(),
+            user_id=user_id,
+        ))
+        db.session.commit()
+        flash('Meal logged.', 'success')
+        return redirect(url_for('plans'))
+
+    workouts = (
+        Workouts.query.filter_by(user_id=user_id)
+        .order_by(Workouts.day_of_week, Workouts.start_time)
+        .all()
+    )
+    eating_plans = (
+        Eating_plans.query.filter_by(user_id=user_id)
+        .order_by(Eating_plans.eating_plans_id.desc())
+        .all()
+    )
+    meals = (
+        Meal.query.filter_by(user_id=user_id, eaten_on=date.today())
+        .order_by(Meal.meal_id.desc())
+        .all()
+    )
+    return render_template(
+        'plans.html',
+        title='My plans',
+        workout_form=workout_form,
+        plan_form=plan_form,
+        meal_form=meal_form,
+        workouts=workouts,
+        eating_plans=eating_plans,
+        meals=meals,
+        days=dict(DAYS),
+    )
 @app.route('/sign-up', methods=['GET', 'POST'])
 def signup():
     if current_user.is_authenticated:
@@ -166,6 +246,94 @@ def article(article_id):
 @login_required
 def upgrade():
     return render_template('upgrade.html', title='Upgrade')
+
+def save_subscription(sub, user):
+    period_end = sub.get('current_period_end') or sub['items']['data'][0]['current_period_end']
+    row = Subscription.query.filter_by(stripe_subscription_id=sub['id']).first()
+    if row is None:
+        row = Subscription(user_id=user.user_id, stripe_subscription_id=sub['id'])
+        db.session.add(row)
+    row.subscription_status = sub['status'] in ('active', 'trialing')
+    row.end_date = datetime.fromtimestamp(period_end, tz=timezone.utc).replace(tzinfo=None)
+    db.session.commit()
+
+
+@app.route('/create-checkout-session', methods=['POST'])
+@login_required
+def create_checkout_session():
+    if current_user.is_paid:
+        return redirect(url_for('home'))
+    if not current_user.stripe_customer_id:
+        customer = stripe.Customer.create(
+            email=current_user.email,
+            metadata={'user_id': str(current_user.user_id)},
+        )
+        current_user.stripe_customer_id = customer.id
+        db.session.commit()
+    checkout = stripe.checkout.Session.create(
+        mode='subscription',
+        customer=current_user.stripe_customer_id,
+        client_reference_id=str(current_user.user_id),
+        line_items=[{'price': os.environ.get('STRIPE_PRICE_ID'), 'quantity': 1}],
+        success_url=url_for('upgrade_success', _external=True) + '?session_id={CHECKOUT_SESSION_ID}',
+        cancel_url=url_for('upgrade', _external=True),
+    )
+    return redirect(checkout.url, code=303)
+
+
+@app.route('/upgrade/success')
+@login_required
+def upgrade_success():
+    session_id = request.args.get('session_id')
+    if session_id and not current_user.is_paid:
+        try:
+            checkout = stripe.checkout.Session.retrieve(session_id, expand=['subscription']).to_dict()
+            if (
+                checkout.get('client_reference_id') == str(current_user.user_id)
+                and checkout.get('payment_status') in ('paid', 'no_payment_required')
+                and checkout.get('subscription')
+            ):
+                save_subscription(checkout['subscription'], current_user)
+        except stripe.StripeError:
+            pass
+    return render_template('upgrade_success.html', title='Upgrade', paid=current_user.is_paid)
+
+
+@app.route('/stripe-webhook', methods=['POST'])
+def stripe_webhook():
+    try:
+        event = stripe.Webhook.construct_event(
+            request.get_data(),
+            request.headers.get('Stripe-Signature'),
+            os.environ.get('STRIPE_WEBHOOK_SECRET'),
+        ).to_dict()
+    except (ValueError, stripe.SignatureVerificationError):
+        return '', 400
+
+    kind = event['type']
+    obj = event['data']['object']
+
+    if kind == 'checkout.session.completed' and obj.get('mode') == 'subscription':
+        user = db.session.get(User, int(obj['client_reference_id']))
+        if user:
+            save_subscription(stripe.Subscription.retrieve(obj['subscription']).to_dict(), user)
+    elif kind in ('customer.subscription.updated', 'customer.subscription.deleted'):
+        user = User.query.filter_by(stripe_customer_id=obj['customer']).first()
+        if user:
+            save_subscription(obj, user)
+    return '', 200
+
+
+@app.route('/billing-portal', methods=['POST'])
+@login_required
+def billing_portal():
+    if not current_user.stripe_customer_id:
+        return redirect(url_for('upgrade'))
+    portal = stripe.billing_portal.Session.create(
+        customer=current_user.stripe_customer_id,
+        return_url=url_for('account', _external=True),
+    )
+    return redirect(portal.url, code=303)
 
 if __name__ == '__main__':
     app.run(debug=True, port=5001)
