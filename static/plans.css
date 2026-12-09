@@ -1,7 +1,9 @@
 .plans-page {
+    width: 100%;
     max-width: 1300px;
     margin: 0 auto;
     padding: 40px 40px 80px;
+    box-sizing: border-box;
     font-family: Inter, system-ui, sans-serif;
     color: #111111;
 }
@@ -25,9 +27,17 @@
 
 .plans-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
     align-items: start;
+}
+
+@media (max-width: 1000px) {
+    .plans-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px) {
+    .plans-grid { grid-template-columns: 1fr; }
 }
 
 .plans-card {

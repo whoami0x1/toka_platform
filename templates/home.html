@@ -62,7 +62,7 @@
     <h3 class="big">Today</h3>
     <ul class="workouts"></ul>
 
-    <a class="btn" href="#">View Workouts</a>
+    <a class="btn" href="{{ url_for('plans') }}">View Workouts</a>
 
     {% if not is_paid %}
     <button class="lock-overlay" type="button" data-upgrade-open aria-label="Upgrade to unlock workouts">
@@ -129,7 +129,7 @@
       <p>Your goals. Your pace. Build a routine that fits your life, keeps you motivated, and makes every session count. Start becoming your strongest self today.</p>
     </div>
     <div class="explore-button-container">
-      <button class="explore-button">Explore</button>
+      <button class="explore-button"><a href="{{ url_for('plans') }}">Explore</a></button>
     </div>
   </div>
 
