@@ -65,4 +65,14 @@
     height: 40px;
     border: 1px solid #092E66;
     cursor: pointer;
+    margin: 20px 0;
+}
+
+.manage-subscription-button {
+    background-color: #092e66;
+    color: white;
+    width: 100px;
+    height: 40px;
+    border: 1px solid #092e66;
+    cursor: pointer;
 }

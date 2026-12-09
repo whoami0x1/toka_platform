@@ -1,6 +1,8 @@
 import os
 from flask import Flask, render_template, jsonify, request, session, redirect, url_for, flash, abort
 from datetime import date, datetime, timezone
+from dotenv import load_dotenv
+load_dotenv()
 import stripe
 from forms import RegistrationForm, LoginForm
 from forms_plans import WorkoutForm, EatingPlanForm, MealForm, DAYS
@@ -128,7 +130,6 @@ def plans():
             plan_name=plan_form.plan_name.data,
             total_calories=plan_form.total_calories.data,
             macros=plan_form.macros.data,
-            equipment='',
             user_id=user_id,
         ))
         db.session.commit()
