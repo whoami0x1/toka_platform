@@ -8,9 +8,13 @@ The following repository includes this digital solution with instructions for se
 2. Clone the repo and install dependencies:
 ```bash
 git clone https://github.com/whoami0x1/toka_platform.git
-cd toka_platform_mock
-poetry config virtualenvs.in-project true
-poetry install
+install poetry: pip install poetry
+install packages: poetry install
+navigate to python3 terminal: (type python3 in terminal)
+create the database: 
+with app.app_context():
+    db.create_all()
+add sample articles in normal git bash terminal: poetry run python seed_articles.py
 ```
 
 ## Run
@@ -18,3 +22,18 @@ poetry install
 ```bash
 poetry run python app.py
 ```
+or
+
+```bash
+poetry run flask --app app run
+```
+
+## Example env: .env.example
+The app will not run without the following placeholders in the example.env being filled with real values. You must copy the .env.example over to a .env file and replace the placeholders assigned to each API key there with your own.
+
+## Paid Features with Stripe Test mode
+The paid-tier subscription uses Stripe in test mode. As mentioned above, Stripe API keys are stored within `.env.example` which you must add to .env with real values. To try and make a payment use the test card:
+Card number: 4242 4242 4242 4242,
+any future expiry, any CVV.
+
+
